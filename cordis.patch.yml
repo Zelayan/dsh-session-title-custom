@@ -1,0 +1,27 @@
+# 自定义会话标题：禁用内置标题 provider，插入本插件。
+# 说明：ctx.sessionTitle 同一时间只允许一个 provider，所以必须先禁用内置实现。
+- id: session-title-llm
+  disabled: true
+
+# 如果启用了「随对话更新的标题」实验 bundle，也一并禁用它的 provider。
+# （该行不存在时 Loader 会警告并跳过，不影响安装。）
+- id: optional-session-title-all-prompts
+  disabled: true
+
+- insert:
+    - id: session-title-custom
+      name: '@local/dsh-session-title-custom'
+      config:
+        systemPrompt: |-
+          用中文为这个 AI 编程助手会话生成一个简洁标题，格式固定为「动词 + 对象」，例如「修复登录重定向」「配置 SSH 隧道」「排查内存泄漏」。
+          要求：
+          - 不超过 10 个汉字；
+          - 不加书名号、引号、标点、序号、emoji 或句号；
+          - 只输出标题本身，不要解释、不要 Markdown；
+          - 若信息不足，输出「新会话」。
+        automatic: all-prompts
+        maxInputBytes: 4096
+        maxOutputTokens: 4096
+        timeoutMs: 60000
+        provider: magpie
+        model: remote-magpie/auto/glm-5.3-flash
