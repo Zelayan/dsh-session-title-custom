@@ -10,7 +10,7 @@
 
 - insert:
     - id: session-title-custom
-      name: '@local/dsh-session-title-custom'
+      name: 'dsh-session-title-custom'
       config:
         systemPrompt: |-
           用中文为这个 AI 编程助手会话生成一个简洁标题，格式固定为「动词 + 对象」，例如「修复登录重定向」「配置 SSH 隧道」「排查内存泄漏」。

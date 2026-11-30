@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-session-title-custom',
+  id: 'dsh-session-title-custom',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -383,7 +383,7 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ctx.slots.inject('plugins.row.config', () => ctx.slots.register({
           name: 'plugins.row.config',
-          key: '@local/dsh-session-title-custom#session-title-custom',
+          key: 'dsh-session-title-custom#session-title-custom',
           inject: () => ({ ctx }),
         }, RowConfigPage))
 

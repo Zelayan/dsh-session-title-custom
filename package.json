@@ -1,10 +1,26 @@
 {
-  "name": "@local/dsh-session-title-custom",
-  "version": "1.0.0",
-  "private": true,
+  "name": "dsh-session-title-custom",
+  "version": "1.0.1",
   "type": "module",
-  "description": "用自定义提示词生成会话标题的 dsh bundle 插件",
+  "description": "用自定义提示词、模型和生成时机生成 dsh 会话标题的 bundle 插件",
   "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session-title"
+  ],
+  "homepage": "https://github.com/Zelayan/dsh-session-title-custom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zelayan/dsh-session-title-custom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zelayan/dsh-session-title-custom/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

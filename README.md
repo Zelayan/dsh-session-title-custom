@@ -1,10 +1,24 @@
 # 标题生成（dsh bundle 插件）
 
-用**自定义提示词**生成 DeepSeek Harness 会话标题的 Host-only bundle 插件。复用官方
+用**自定义提示词**生成 DeepSeek Harness 会话标题的 Host + Client bundle 插件。复用官方
 `@deepseek-ai/dsh-session-title-llm` 执行器，保留路由、输入上限、输出上限、超时与请求记录，
 只替换系统提示词与解析策略。
 
 ## 安装
+
+通过 npm 安装（插件名即 npm 包名）：
+
+```bash
+dsh plugin --profile <profile> add dsh-session-title-custom
+```
+
+或从 GitHub 安装：
+
+```bash
+dsh plugin --profile <profile> add github:Zelayan/dsh-session-title-custom
+```
+
+本地目录安装（开发/调试）：
 
 在 dsh 的插件页用「添加插件 → 本地目录」选择本目录，或由 agent 用 `plugin_manager`
 `install_bundle` 安装。
